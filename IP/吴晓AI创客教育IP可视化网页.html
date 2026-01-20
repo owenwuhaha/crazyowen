@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>吴晓AI创客教育IP策划方案</title>
+    <!-- 引入Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- 引入Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- 引入Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- 引入Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <style>
+        /* 自定义样式 */
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #e67e22;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+            --success-color: #2ecc71;
+        }
+        
+        body {
+            font-family: 'Microsoft YaHei', sans-serif;
+            background-color: var(--light-color);
+        }
+        
+        .navbar {
+            background-color: var(--primary-color);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: bold;
+            color: white !important;
+        }
+        
+        .nav-link {
+            color: white !important;
+            font-weight: 500;
+        }
+        
+        .nav-link:hover {
+            color: rgba(255, 255, 255, 0.8) !important;
+        }
+        
+        .sidebar {
+            position: fixed;
+            top: 56px;
+            left: 0;
+            bottom: 0;
+            width: 250px;
+            background-color: white;
+            border-right: 1px solid #e9ecef;
+            overflow-y: auto;
+            padding-top: 20px;
+        }
+        
+        .sidebar a {
+            display: block;
+            padding: 10px 20px;
+            color: var(--dark-color);
+            text-decoration: none;
+        }
+        
+        .sidebar a:hover {
+            background-color: #f1f3f4;
+            color: var(--primary-color);
+        }
+        
+        .sidebar a.active {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 500;
+        }
+        
+        .main-content {
+            margin-left: 250px;
+            padding: 20px;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .section-title {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-weight: bold;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary-color);
+        }
+        
+        .section-subtitle {
+            color: var(--secondary-color);
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        
+        .card {
+            margin-bottom: 20px;
+            border-radius: 8px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card-header {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: bold;
+        }
+        
+        .tag {
+            display: inline-block;
+            padding: 5px 10px;
+            background-color: #e3f2fd;
+            color: var(--primary-color);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-right: 5px;
+            margin-bottom: 5px;
+        }
+        
+        .timeline {
+            position: relative;
+            padding-left: 30px;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background-color: var(--primary-color);
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 20px;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -35px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+        }
+        
+        .collapsible {
+            cursor: pointer;
+            user-select: none;
+        }
+        
+        .collapsible:after {
+            content: '\f078';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            float: right;
+            margin-left: 5px;
+        }
+        
+        .collapsible.active:after {
+            content: '\f077';
+        }
+        
+        .content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.2s ease-out;
+        }
+        
+        .platform-card {
+            text-align: center;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        .platform-card:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .platform-icon {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+        
+        #platformChart {
+            max-height: 400px;
+            margin: 20px 0;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                top: 0;
+                margin-top: 56px;
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+            
+            .platform-card {
+                margin-bottom: 15px;
+            }
+        }
+        
+        /* 标签页样式 */
+        .nav-tabs .nav-link.active {
+            color: var(--primary-color);
+            background-color: white;
+            border-color: #dee2e6 #dee2e6 white;
+        }
+        
+        .tab-content {
+            border: 1px solid #dee2e6;
+            border-top: none;
+            padding: 20px;
+            border-radius: 0 0 8px 8px;
+        }
+        
+        /* 动画效果 */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar navbar-expand-md navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-robot"></i> 吴晓AI创客教育IP
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#ip定位">IP定位</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#形象塑造">形象塑造</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#平台布局">平台布局</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#选题计划">选题计划</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#启动计划">启动计划</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 侧边栏 -->
+    <div class="sidebar">
+        <a href="#home" class="active"><i class="fas fa-home"></i> 首页</a>
+        <a href="#ip定位"><i class="fas fa-user-tie"></i> IP定位与背景分析</a>
+        <a href="#形象塑造"><i class="fas fa-palette"></i> IP形象塑造</a>
+        <a href="#平台布局"><i class="fas fa-chart-network"></i> 新媒体平台布局</a>
+        <a href="#选题计划"><i class="fas fa-list-alt"></i> 新媒体选题计划</a>
+        <a href="#启动计划"><i class="fas fa-rocket"></i> 30天启动计划</a>
+        <a href="#数据统计"><i class="fas fa-chart-bar"></i> 数据统计与分析</a>
+    </div>
+
+    <!-- 主内容区域 -->
+    <div class="main-content">
+        <!-- 首页 -->
+        <section id="home" class="section fade-in">
+            <div class="container">
+                <div class="jumbotron bg-primary text-white">
+                    <h1 class="display-4">吴晓AI创客教育IP</h1>
+                    <p class="lead">AI创客教育的跨界实践家</p>
+                    <hr class="my-4 bg-white">
+                    <p>利用教育、艺术、技术、商业的跨界背景，打造中小学AI创客教育领域的权威IP</p>
+                    <a class="btn btn-light btn-lg" href="#ip定位" role="button">了解更多</a>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <i class="fas fa-chalkboard-teacher fa-4x text-primary mb-3"></i>
+                                <h5 class="card-title">教育理念</h5>
+                                <p class="card-text">PBL项目制学习，培养AI时代的未来人才</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <i class="fas fa-project-diagram fa-4x text-primary mb-3"></i>
+                                <h5 class="card-title">项目实践</h5>
+                                <p class="card-text">50+项目策划经验，指导学生完成AI创客项目</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <i class="fas fa-network-wired fa-4x text-primary mb-3"></i>
+                                <h5 class="card-title">平台布局</h5>
+                                <p class="card-text">微信生态+抖音/B站/小红书+知乎/今日头条</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- IP定位与背景分析 -->
+        <section id="ip定位" class="section fade-in">
+            <h2 class="section-title"><i class="fas fa-user-tie"></i> IP定位与背景分析</h2>
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <h3 class="section-subtitle">个人核心优势</h3>
+                    <div class="card">
+                        <div class="card-body">
+                            <ul class="list-unstyled">
+                                <li class="mb-3">
+                                    <i class="fas fa-certificate text-primary mr-2"></i> 
+                                    <strong>多领域专业资格</strong>
+                                    <p class="text-muted ml-5">研学旅行指导师、家庭教育指导师、心理咨询师、演出经纪人</p>
+                                </li>
+                                <li class="mb-3">
+                                    <i class="fas fa-bullseye text-primary mr-2"></i> 
+                                    <strong>项目策划执行能力</strong>
+                                    <p class="text-muted ml-5">50+大型政府项目策划执行经验、上百场涉外商业演出及活动运营经验</p>
+                                </li>
+                                <li class="mb-3">
+                                    <i class="fas fa-map-marked-alt text-primary mr-2"></i> 
+                                    <strong>文旅项目规划经验</strong>
+                                    <p class="text-muted ml-5">参与多个省级、市级重点项目</p>
+                                </li>
+                                <li class="mb-3">
+                                    <i class="fas fa-palette text-primary mr-2"></i> 
+                                    <strong>艺术教育领域经验</strong>
+                                    <p class="text-muted ml-5">连续5届艺术赛事策划主办执行经验</p>
+                                </li>
+                                <li class="mb-3">
+                                    <i class="fas fa-mobile-alt text-primary mr-2"></i> 
+                                    <strong>新媒体运营经验</strong>
+                                    <p class="text-muted ml-5">微信公众号开发与托管运营经验，全网整合推广经验</p>
+                                </li>
+                                <li class="mb-3">
+                                    <i class="fas fa-laptop-code text-primary mr-2"></i> 
+                                    <strong>技术背景</strong>
+                                    <p class="text-muted ml-5">通信工程本科，有技术开发管理经验</p>
+                                </li>
+                                <li class="mb-3">
+                                    <i class="fas fa-graduation-cap text-primary mr-2"></i> 
+                                    <strong>教育相关资格</strong>
+                                    <p class="text-muted ml-5">教育戏剧教师认证</p>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <h3 class="section-subtitle">项目核心需求</h3>
+                    <div class="card">
+                        <div class="card-body">
+                            <ul class="list-unstyled">
+                                <li class="mb-3">
+                                    <i class="fas fa-users text-primary mr-2"></i> 
+                                    <strong>目标受众</strong>
+                                    <p class="text-muted ml-5">中小学学生、家长、教育从业者</p>
+                                </li>
+                                <li class="mb-3">
+                                    <i class="fas fa-lightbulb text-primary mr-2"></i> 
+                                    <strong>核心价值</strong>
+                                    <p class="text-muted ml-5">培养AI工具应用能力、真实问题解决能力、跨学科技能整合、商业思维</p>
+                                </li>
+                                <li class="mb-3">
+                                    <i class="fas fa-chalkboard text-primary mr-2"></i> 
+                                    <strong>教学方式</strong>
+                                    <p class="text-muted ml-5">PBL项目制学习</p>
+                                </li>
+                                <li class="mb-3">
+                                    <i class="fas fa-book-open text-primary mr-2"></i> 
+                                    <strong>关键内容</strong>
+                                    <p class="text-muted ml-5">AI认知、创业基础、项目设计全流程</p>
+                                </li>
+                                <li class="mb-3">
+                                    <i class="fas fa-check-circle text-primary mr-2"></i> 
+                                    <strong>交付成果</strong>
+                                    <p class="text-muted ml-5">学生AI项目作品、商业思维培养</p>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <h3 class="section-subtitle mt-4">IP核心定位</h3>
+                    <div class="card">
+                        <div class="card-body">
+                            <h4 class="text-primary mb-3">「AI创客教育的跨界实践家」</h4>
+                            <div class="mb-3">
+                                <strong>核心标签：</strong>
+                                <span class="tag">懂教育的项目策划人</span>
+                                <span class="tag">懂技术的艺术教育者</span>
+                                <span class="tag">懂商业的AI创客导师</span>
+                            </div>
+                            <div class="mb-3">
+                                <strong>差异化优势：</strong>
+                                <p class="text-muted">跨界背景（教育、艺术、技术、商业的融合）+ 实战经验（丰富的项目执行经验）+ 专业资质（多领域专业资格）</p>
+                            </div>
+                            <div>
+                                <strong>目标受众：</strong>
+                                <p class="text-muted">核心受众：中小学学生家长、教育从业者；潜在受众：对AI教育感兴趣的创业者、投资人</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- IP形象塑造 -->
+        <section id="形象塑造" class="section fade-in">
+            <h2 class="section-title"><i class="fas fa-palette"></i> IP形象塑造</h2>
+            
+            <div class="row">
+                <div class="col-md-4">
+                    <h3 class="section-subtitle">IP人设塑造</h3>
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title text-primary mb-3">核心人设定位</h5>
+                            <p class="mb-4">「AI创客教育的跨界实践家」</p>
+                            
+                            <h6 class="font-weight-bold mb-2">专业身份</h6>
+                            <p class="text-muted mb-3">中小学AI创客项目创始人、资深项目策划人</p>
+                            
+                            <h6 class="font-weight-bold mb-2">性格标签</h6>
+                            <div class="mb-3">
+                                <span class="tag">亲切</span>
+                                <span class="tag">专业</span>
+                                <span class="tag">创新</span>
+                                <span class="tag">实战派</span>
+                            </div>
+                            
+                            <h6 class="font-weight-bold mb-2">价值主张</h6>
+                            <p class="text-muted">用跨界思维培养AI时代的未来人才</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <h3 class="section-subtitle">视觉形象设计</h3>
+                    <div class="card">
+                        <div class="card-body">
+                            <h6 class="font-weight-bold mb-2">基础视觉元素</h6>
+                            <ul class="list-unstyled mb-3">
+                                <li class="mb-2">
+                                    <i class="fas fa-user-circle text-primary mr-2"></i>
+                                    <strong>头像设计：</strong>
+                                    <span class="text-muted">专业亲切的半身照</span>
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fas fa-palette text-primary mr-2"></i>
+                                    <strong>色彩系统：</strong>
+                                    <span class="text-muted">科技蓝（#3498db）+ 教育橙（#e67e22）</span>
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fas fa-font text-primary mr-2"></i>
+                                    <strong>字体系统：</strong>
+                                    <span class="text-muted">无衬线字体，易读性强</span>
+                                </li>
+                            </ul>
+                            
+                            <h6 class="font-weight-bold mb-2">应用场景</h6>
+                            <ul class="list-unstyled">
+                                <li class="mb-2">
+                                    <i class="fas fa-image text-primary mr-2"></i>
+                                    <span class="text-muted">社交媒体头像与封面</span>
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fas fa-photo-video text-primary mr-2"></i>
+                                    <span class="text-muted">内容配图风格</span>
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fas fa-id-card text-primary mr-2"></i>
+                                    <span class="text-muted">线下物料设计</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <h3 class="section-subtitle">语言风格设计</h3>
+                    <div class="card">
+                        <div class="card-body">
+                            <h6 class="font-weight-bold mb-2">核心语言风格</h6>
+                            <p class="text-primary mb-4">「专业易懂、亲切实用、富有故事性」</p>
+                            
+                            <h6 class="font-weight-bold mb-2">语言特点</h6>
+                            <ul class="list-unstyled">
+                                <li class="mb-2">
+                                    <i class="fas fa-graduation-cap text-primary mr-2"></i>
+                                    <strong>专业性：</strong>
+                                    <span class="text-muted">准确使用教育、AI、项目管理等领域术语</span>
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fas fa-lightbulb text-primary mr-2"></i>
+                                    <strong>易懂性：</strong>
+                                    <span class="text-muted">用生活化的例子解释复杂概念</span>
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fas fa-smile text-primary mr-2"></i>
+                                    <strong>亲切性：</strong>
+                                    <span class="text-muted">使用第一人称叙述，分享个人故事和感悟</span>
+                                </li>
+                                <li class="mb-2">
+                                    <i class="fas fa-book-open text-primary mr-2"></i>
+                                    <strong>故事性：</strong>
+                                    <span class="text-muted">用项目案例讲述经验，分享学生成长的故事</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 新媒体平台布局 -->
+        <section id="平台布局" class="section fade-in">
+            <h2 class="section-title"><i class="fas fa-chart-network"></i> 新媒体平台布局</h2>
+            
+            <div class="row">
+                <div class="col-md-12">
+                    <canvas id="platformChart"></canvas>
+                </div>
+            </div>
+            
+            <div class="row mt-4">
+                <div class="col-md-4">
+                    <h3 class="section-subtitle">核心平台（私域阵地）</h3>
+                    <div class="platform-card bg-light">
+                        <i class="fab fa-weixin platform-icon text-primary"></i>
+                        <h5>微信公众号</h5>
+                        <p class="text-muted">深度内容输出、用户沉淀</p>
+                    </div>
+                    <div class="platform-card bg-light">
+                        <i class="fas fa-video platform-icon text-primary"></i>
+                        <h5>微信视频号</h5>
+                        <p class="text-muted">短视频内容、直播互动</p>
+                    </div>
+                    <div class="platform-card bg-light">
+                        <i class="fas fa-user-cog platform-icon text-primary"></i>
+                        <h5>企业微信</h5>
+                        <p class="text-muted">用户精细化管理、社群运营</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <h3 class="section-subtitle">流量平台（公域引流）</h3>
+                    <div class="platform-card bg-light">
+                        <i class="fab fa-tiktok platform-icon text-primary"></i>
+                        <h5>抖音</h5>
+                        <p class="text-muted">短平快内容、广泛传播</p>
+                    </div>
+                    <div class="platform-card bg-light">
+                        <i class="fab fa-bilibili platform-icon text-primary"></i>
+                        <h5>B站</h5>
+                        <p class="text-muted">中长视频、知识分享</p>
+                    </div>
+                    <div class="platform-card bg-light">
+                        <i class="fab fa-redhat platform-icon text-primary"></i>
+                        <h5>小红书</h5>
+                        <p class="text-muted">家长群体、经验分享</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <h3 class="section-subtitle">专业平台（权威建立）</h3>
+                    <div class="platform-card bg-light">
+                        <i class="fab fa-zhihu platform-icon text-primary"></i>
+                        <h5>知乎</h5>
+                        <p class="text-muted">专业问答、行业影响力</p>
+                    </div>
+                    <div class="platform-card bg-light">
+                        <i class="fas fa-newspaper platform-icon text-primary"></i>
+                        <h5>今日头条</h5>
+                        <p class="text-muted">资讯分发、扩大覆盖</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 新媒体选题计划 -->
+        <section id="选题计划" class="section fade-in">
+            <h2 class="section-title"><i class="fas fa-list-alt"></i> 新媒体选题计划</h2>
+            
+            <h3 class="section-subtitle">月度主题规划框架</h3>
+            <div class="card">
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-bordered">
+                            <thead class="bg-primary text-white">
+                                <tr>
+                                    <th>月份</th>
+                                    <th>核心主题</th>
+                                    <th>延伸方向</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1月</td>
+                                    <td>AI创客教育入门</td>
+                                    <td>AI认知、项目制学习基础、家庭教育新思维</td>
+                                </tr>
+                                <tr>
+                                    <td>2月</td>
+                                    <td>项目制学习实践</td>
+                                    <td>PBL流程、项目设计、团队协作</td>
+                                </tr>
+                                <tr>
+                                    <td>3月</td>
+                                    <td>AI工具应用</td>
+                                    <td>AI文字工具、AI图像工具、AI视频工具</td>
+                                </tr>
+                                <tr>
+                                    <td>4月</td>
+                                    <td>商业思维培养</td>
+                                    <td>创业基础、商业模式、市场调研</td>
+                                </tr>
+                                <tr>
+                                    <td>5月</td>
+                                    <td>真实问题解决</td>
+                                    <td>问题定义、方案设计、原型开发</td>
+                                </tr>
+                                <tr>
+                                    <td>6月</td>
+                                    <td>学生项目成果展示</td>
+                                    <td>优秀案例分析、项目路演、成果转化</td>
+                                </tr>
+                                <tr>
+                                    <td>7月</td>
+                                    <td>暑期创客营</td>
+                                    <td>夏令营规划、项目实战、成长记录</td>
+                                </tr>
+                                <tr>
+                                    <td>8月</td>
+                                    <td>跨学科整合</td>
+                                    <td>数学+AI、艺术+AI、科学+AI</td>
+                                </tr>
+                                <tr>
+                                    <td>9月</td>
+                                    <td>新学期规划</td>
+                                    <td>AI学习计划、家长支持、教师培训</td>
+                                </tr>
+                                <tr>
+                                    <td>10月</td>
+                                    <td>教育创新趋势</td>
+                                    <td>AI教育政策、行业动态、未来展望</td>
+                                </tr>
+                                <tr>
+                                    <td>11月</td>
+                                    <td>创始人成长故事</td>
+                                    <td>创业历程、项目经验、人生感悟</td>
+                                </tr>
+                                <tr>
+                                    <td>12月</td>
+                                    <td>年度复盘与展望</td>
+                                    <td>年度成果、经验总结、未来规划</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <h3 class="section-subtitle mt-4">各平台具体选题</h3>
+            <ul class="nav nav-tabs" id="platformTabs" role="tablist">
+                <li class="nav-item">
+                    <a class="nav-link active" id="wechat-tab" data-bs-toggle="tab" href="#wechat" role="tab">微信公众号</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" id="video-tab" data-bs-toggle="tab" href="#video" role="tab">视频号/抖音</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" id="bilibili-tab" data-bs-toggle="tab" href="#bilibili" role="tab">B站</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" id="xiaohongshu-tab" data-bs-toggle="tab" href="#xiaohongshu" role="tab">小红书</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" id="zhihu-tab" data-bs-toggle="tab" href="#zhihu" role="tab">知乎</a>
+                </li>
+            </ul>
+            
+            <div class="tab-content" id="platformTabsContent">
+                <!-- 微信公众号 -->
+                <div class="tab-pane fade show active" id="wechat" role="tabpanel">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="text-primary mb-3">1月选题（AI创客教育入门）</h5>
+                            <div class="timeline">
+                                <div class="timeline-item">
+                                    <h6 class="font-weight-bold">1月3日 10:00</h6>
+                                    <p class="mb-1">《AI创客教育：培养未来人才的新方式》</p>
+                                    <p class="text-muted">AI教育的发展趋势，创客教育的核心价值，两者结合的意义</p>
+                                </div>
+                                <div class="timeline-item">
+                                    <h6 class="font-weight-bold">1月10日 10:00</h6>
+                                    <p class="mb-1">《PBL项目制学习：让孩子在实践中成长》</p>
+                                    <p class="text-muted">PBL的定义，实施步骤，在AI创客教育中的应用</p>
+                                </div>
+                                <div class="timeline-item">
+                                    <h6 class="font-weight-bold">1月17日 10:00</h6>
+                                    <p class="mb-1">《AI时代的家庭教育：家长需要知道的3件事》</p>
+                                    <p class="text-muted">家长在AI教育中的角色，如何支持孩子学习AI，避免误区</p>
+                                </div>
+                                <div class="timeline-item">
+                                    <h6 class="font-weight-bold">1月24日 10:00</h6>
+                                    <p class="mb-1">《AI创客项目入门：从0到1打造第一个AI项目》</p>
+                                    <p class="text-muted">项目选题，工具选择，实施流程，成果展示</p>
+                                </div>
+                                <div class="timeline-item">
+                                    <h6 class="font-weight-bold">1月31日 14:00</h6>
+                                    <p class="mb-1">《1月AI教育资源包：送给孩子的新年礼物》</p>
+                                    <p class="text-muted">AI学习资料、项目模板、工具使用指南</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 视频号/抖音 -->
+                <div class="tab-pane fade" id="video" role="tabpanel">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="text-primary mb-3">1月第1周选题</h5>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h6 class="font-weight-bold">周一：创始人介绍</h6>
+                                            <p class="text-muted">《我是吴晓，一个跨界教育创业者的故事》</p>
+                                            <p class="small text-muted">时长：30秒 | 形式：口播+画面剪辑</p>
+                                        </div>
+                                    </div>
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h6 class="font-weight-bold">周二：AI认知小课堂</h6>
+                                            <p class="text-muted">《什么是AI创客教育？30秒给你讲明白》</p>
+                                            <p class="small text-muted">时长：30秒 | 形式：动画+口播</p>
+                                        </div>
+                                    </div>
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h6 class="font-weight-bold">周三：项目案例展示</h6>
+                                            <p class="text-muted">《12岁学生做的AI垃圾分类项目，太赞了！》</p>
+                                            <p class="small text-muted">时长：45秒 | 形式：作品展示+解说</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h6 class="font-weight-bold">周四：教育理念分享</h6>
+                                            <p class="text-muted">《孩子学AI，家长最容易犯的3个错误》</p>
+                                            <p class="small text-muted">时长：40秒 | 形式：口播+字幕</p>
+                                        </div>
+                                    </div>
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h6 class="font-weight-bold">周五：工具推荐</h6>
+                                            <p class="text-muted">《适合小学生的3个AI工具，简单又实用》</p>
+                                            <p class="small text-muted">时长：50秒 | 形式：屏幕演示+解说</p>
+                                        </div>
+                                    </div>
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h6 class="font-weight-bold">周六：互动话题</h6>
+                                            <p class="text-muted">《你认为孩子应该从几岁开始学AI？评论区告诉我》</p>
+                                            <p class="small text-muted">时长：20秒 | 形式：口播+问题展示</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- B站 -->
+                <div class="tab-pane fade" id="bilibili" role="tabpanel">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="text-primary mb-3">1月选题</h5>
+                            <div class="list-group">
+                                <div class="list-group-item">
+                                    <h6 class="font-weight-bold">1月5日 20:00</h6>
+                                    <p class="mb-1">《【AI创客教育】从0到1了解AI创客教育》</p>
+                                    <p class="text-muted">AI创客教育的定义、价值、实施方法</p>
+                                    <p class="small text-muted">时长：15分钟 | 形式：讲座+案例展示</p>
+                                </div>
+                                <div class="list-group-item">
+                                    <h6 class="font-weight-bold">1月12日 20:00</h6>
+                                    <p class="mb-1">《【PBL项目制学习】完整流程解析》</p>
+                                    <p class="text-muted">PBL项目的设计、实施、评估全过程</p>
+                                    <p class="small text-muted">时长：20分钟 | 形式：步骤讲解+工具演示</p>
+                                </div>
+                                <div class="list-group-item">
+                                    <h6 class="font-weight-bold">1月19日 20:00</h6>
+                                    <p class="mb-1">《【学生案例】13岁学生的AI智能助手项目全记录》</p>
+                                    <p class="text-muted">跟踪记录学生完成AI项目的全过程</p>
+                                    <p class="small text-muted">时长：25分钟 | 形式：纪录片+解说</p>
+                                </div>
+                                <div class="list-group-item">
+                                    <h6 class="font-weight-bold">1月26日 20:00</h6>
+                                    <p class="mb-1">《【直播回放】AI创客教育入门指南》</p>
+                                    <p class="text-muted">直播内容剪辑</p>
+                                    <p class="small text-muted">时长：60分钟 | 形式：直播回放</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 小红书 -->
+                <div class="tab-pane fade" id="xiaohongshu" role="tabpanel">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="text-primary mb-3">1月第1周选题</h5>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h6 class="font-weight-bold">周一：家长经验分享</h6>
+                                            <p class="text-muted">《我的孩子学AI创客，半年后的变化让我惊讶》</p>
+                                            <p class="small text-muted">形式：图文（4-6张图+文字）</p>
+                                        </div>
+                                    </div>
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h6 class="font-weight-bold">周二：教育资源推荐</h6>
+                                            <p class="text-muted">《免费的AI教育资源，收藏这一篇就够了》</p>
+                                            <p class="small text-muted">形式：图文列表</p>
+                                        </div>
+                                    </div>
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h6 class="font-weight-bold">周三：项目案例</h6>
+                                            <p class="text-muted">《小学生也能做的AI天气播报员项目》</p>
+                                            <p class="small text-muted">形式：短视频（1分钟）+图文说明</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h6 class="font-weight-bold">周四：育儿干货</h6>
+                                            <p class="text-muted">《如何激发孩子对AI的兴趣？这3个方法超有效》</p>
+                                            <p class="small text-muted">形式：图文（3个要点+说明）</p>
+                                        </div>
+                                    </div>
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h6 class="font-weight-bold">周五：创始人日常</h6>
+                                            <p class="text-muted">《教育创业者的一天：从项目策划到学生指导》</p>
+                                            <p class="small text-muted">形式：图文（9张图）</p>
+                                        </div>
+                                    </div>
+                                    <div class="card">
+                                        <div class="card-body">
+                                            <h6 class="font-weight-bold">周六：互动活动</h6>
+                                            <p class="text-muted">《参与抽奖，赢取AI创客教育资料包》</p>
+                                            <p class="small text-muted">形式：图文海报</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 知乎 -->
+                <div class="tab-pane fade" id="zhihu" role="tabpanel">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="text-primary mb-3">1月选题</h5>
+                            <div class="list-group">
+                                <div class="list-group-item">
+                                    <h6 class="font-weight-bold">《什么是AI创客教育？对孩子的成长有什么帮助？》</h6>
+                                    <p class="text-muted">专业解答AI创客教育的定义和价值</p>
+                                </div>
+                                <div class="list-group-item">
+                                    <h6 class="font-weight-bold">《PBL项目制学习在中小学教育中的应用效果如何？》</h6>
+                                    <p class="text-muted">基于实践经验分享PBL的应用效果</p>
+                                </div>
+                                <div class="list-group-item">
+                                    <h6 class="font-weight-bold">《家长如何在家引导孩子学习AI？》</h6>
+                                    <p class="text-muted">提供家长可操作的AI教育方法</p>
+                                </div>
+                                <div class="list-group-item">
+                                    <h6 class="font-weight-bold">《教育创业者如何打造个人IP？》</h6>
+                                    <p class="text-muted">分享自己的IP打造经验</p>
+                                </div>
+                                <div class="list-group-item">
+                                    <h6 class="font-weight-bold">《AI工具在中小学教育中的应用有哪些限制和挑战？》</h6>
+                                    <p class="text-muted">分析AI教育的现状和挑战</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 30天启动计划 -->
+        <section id="启动计划" class="section fade-in">
+            <h2 class="section-title"><i class="fas fa-rocket"></i> 30天启动计划</h2>
+            
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-header bg-primary">
+                            准备期（第1-7天）
+                        </div>
+                        <div class="card-body">
+                            <div class="timeline">
+                                <div class="timeline-item">
+                                    <h6 class="font-weight-bold">第1天</h6>
+                                    <p class="text-muted">IP定位与形象设计</p>
+                                </div>
+                                <div class="timeline-item">
+                                    <h6 class="font-weight-bold">第2天</h6>
+                                    <p class="text-muted">平台账号注册</p>
+                                </div>
+                                <div class="timeline-item">
+                                    <h6 class="font-weight-bold">第3天</h6>
+                                    <p class="text-muted">账号基础设置</p>
+                                </div>
+                                <div class="timeline-item">
+                                    <h6 class="font-weight-bold">第4-5天</h6>
+                                    <p class="text-muted">内容准备</p>
+                                </div>
+                                <div class="timeline-item">
+                                    <h6 class="font-weight-bold">第6天</h6>
+                                    <p class="text-muted">社群搭建</p>
+                                </div>
+                                <div class="timeline-item">
+                                    <h6 class="font-weight-bold">第7天</h6>
+                                    <p class="text-muted">准备期总结</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-header bg-secondary">
+                            启动期（第8-15天）
+                        </div>
+                        <div class="card-body">
+                            <div class="timeline">
+                                <div class="timeline-item">
+                                    <h6 class="font-weight-bold">第8天</h6>
+                                    <p class="text-muted">首次内容发布</p>
+                                </div>
+                                <div class="timeline-item">
+                                    <h6 class="font-weight-bold">第9天</h6>
+                                    <p class="text-muted">内容发布与引流</p>
+                                </div>
+                                <div class="timeline-item">
+                                    <h6 class="font-weight-bold">第10天</h6>
+                                    <p class="text-muted">内容发布与社群运营</p>
+                                </div>
+                                <div class="timeline-item">
+                                    <h6 class="font-weight-bold">第11天</h6>
+                                    <p class="text-muted">公众号内容发布</p>
+                                </div>
+                                <div class="timeline-item">
+                                    <h6 class="font-weight-bold">第12天</h6>
+                                    <p class="text-muted">直播准备</p>
+                                </div>
+                                <div class="timeline-item">
+                                    <h6 class="font-weight-bold">第13天</h6>
+                                    <p class="text-muted">首次直播</p>
+                                </div>
+                                <div class="timeline-item">
+                                    <h6 class="font-weight-bold">第14天</h6>
+                                    <p class="text-muted">内容复盘与优化</p>
+                                </div>
+                                <div class="timeline-item">
+                                    <h6 class="font-weight-bold">第15天</h6>
+                                    <p class="text-muted">启动期总结</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-header bg-success">
+                            推广期（第16-30天）
+                        </div>
+                        <div class="card-body">
+                            <div class="timeline">
+                                <div class="timeline-item">
+                                    <h6 class="font-weight-bold">第16-17天</h6>
+                                    <p class="text-muted">内容体系建立</p>
+                                </div>
+                                <div class="timeline-item">
+                                    <h6 class="font-weight-bold">第18天</h6>
+                                    <p class="text-muted">活动策划</p>
+                                </div>
+                                <div class="timeline-item">
+                                    <h6 class="font-weight-bold">第19-20天</h6>
+                                    <p class="text-muted">活动推广</p>
+                                </div>
+                                <div class="timeline-item">
+                                    <h6 class="font-weight-bold">第21天</h6>
+                                    <p class="text-muted">第二次直播</p>
+                                </div>
+                                <div class="timeline-item">
+                                    <h6 class="font-weight-bold">第22-23天</h6>
+                                    <p class="text-muted">合作推广</p>
+                                </div>
+                                <div class="timeline-item">
+                                    <h6 class="font-weight-bold">第24-25天</h6>
+                                    <p class="text-muted">内容优化</p>
+                                </div>
+                                <div class="timeline-item">
+                                    <h6 class="font-weight-bold">第26天</h6>
+                                    <p class="text-muted">社群运营深化</p>
+                                </div>
+                                <div class="timeline-item">
+                                    <h6 class="font-weight-bold">第27天</h6>
+                                    <p class="text-muted">第三次直播</p>
+                                </div>
+                                <div class="timeline-item">
+                                    <h6 class="font-weight-bold">第28-29天</h6>
+                                    <p class="text-muted">用户增长冲刺</p>
+                                </div>
+                                <div class="timeline-item">
+                                    <h6 class="font-weight-bold">第30天</h6>
+                                    <p class="text-muted">总结与规划</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 数据统计与分析 -->
+        <section id="数据统计" class="section fade-in">
+            <h2 class="section-title"><i class="fas fa-chart-bar"></i> 数据统计与分析</h2>
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title text-primary mb-3">用户增长目标</h5>
+                            <canvas id="growthChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title text-primary mb-3">内容表现指标</h5>
+                            <canvas id="contentChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white text-center py-4">
+        <div class="container">
+            <p>&copy; 2026 吴晓AI创客教育IP策划方案</p>
+            <p>设计：吴晓团队 | 技术支持：AI智能助手</p>
+        </div>
+    </footer>
+
+    <script>
+        // 文档加载完成后执行
+        document.addEventListener('DOMContentLoaded', function() {
+            // 侧边栏导航点击事件
+            const sidebarLinks = document.querySelectorAll('.sidebar a');
+            sidebarLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // 移除所有active类
+                    sidebarLinks.forEach(l => l.classList.remove('active'));
+                    // 为当前点击的元素添加active类
+                    this.classList.add('active');
+                    
+                    // 平滑滚动到对应的section
+                    const target = this.getAttribute('href');
+                    document.querySelector(target).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+            
+            // 导航栏点击事件
+            const navbarLinks = document.querySelectorAll('.navbar-nav a');
+            navbarLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // 关闭移动端导航栏
+                    const navbarCollapse = document.querySelector('.navbar-collapse');
+                    const bootstrapCollapse = new bootstrap.Collapse(navbarCollapse, {
+                        toggle: false
+                    });
+                    bootstrapCollapse.hide();
+                    
+                    // 平滑滚动到对应的section
+                    const target = this.getAttribute('href');
+                    document.querySelector(target).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+            
+            // 折叠面板功能
+            const coll = document.getElementsByClassName("collapsible");
+            for (let i = 0; i < coll.length; i++) {
+                coll[i].addEventListener("click", function() {
+                    this.classList.toggle("active");
+                    const content = this.nextElementSibling;
+                    if (content.style.maxHeight) {
+                        content.style.maxHeight = null;
+                    } else {
+                        content.style.maxHeight = content.scrollHeight + "px";
+                    }
+                });
+            }
+            
+            // 平台布局图表
+            const platformCtx = document.getElementById('platformChart').getContext('2d');
+            const platformChart = new Chart(platformCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['核心平台', '流量平台', '专业平台'],
+                    datasets: [{
+                        data: [3, 3, 2],
+                        backgroundColor: [
+                            '#3498db',
+                            '#e67e22',
+                            '#2ecc71'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: '平台布局分布'
+                        },
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+            
+            // 用户增长图表
+            const growthCtx = document.getElementById('growthChart').getContext('2d');
+            const growthChart = new Chart(growthCtx, {
+                type: 'line',
+                data: {
+                    labels: ['第1周', '第2周', '第3周', '第4周'],
+                    datasets: [{
+                        label: '用户增长',
+                        data: [100, 300, 700, 1200],
+                        borderColor: '#3498db',
+                        backgroundColor: 'rgba(52, 152, 219, 0.1)',
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: '30天用户增长目标'
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+            
+            // 内容表现指标
+            const contentCtx = document.getElementById('contentChart').getContext('2d');
+            const contentChart = new Chart(contentCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['公众号', '视频号/抖音', 'B站', '小红书', '知乎'],
+                    datasets: [{
+                        label: '阅读量/播放量',
+                        data: [5000, 15000, 8000, 12000, 6000],
+                        backgroundColor: '#3498db'
+                    }, {
+                        label: '互动率(%)',
+                        data: [5, 8, 6, 7, 4],
+                        backgroundColor: '#e67e22'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: '各平台内容表现指标'
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+            
+            // 页面滚动时添加动画效果
+            window.addEventListener('scroll', function() {
+                const fadeElements = document.querySelectorAll('.section');
+                fadeElements.forEach(element => {
+                    const position = element.getBoundingClientRect().top;
+                    const windowHeight = window.innerHeight;
+                    
+                    if (position < windowHeight * 0.8) {
+                        element.classList.add('fade-in');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
