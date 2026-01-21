@@ -1,16 +1,5 @@
 # Obsidian files
-.obsidian/plugins/
-.obsidian/themes/
-.obsidian/workspace
-.obsidian/app.json
-.obsidian/appearance.json
-.obsidian/backlink.json
-.obsidian/community-plugins.json
-.obsidian/core-plugins-migration.json
-.obsidian/core-plugins.json
-.obsidian/graph.json
-.obsidian/hotkeys.json
-.obsidian/templates/
+.obsidian/
 
 # Trae IDE files
 .trae/
