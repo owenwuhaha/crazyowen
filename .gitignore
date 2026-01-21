@@ -1,0 +1,54 @@
+# Obsidian
+.obsidian/workspace
+.obsidian/plugins/**/data.json
+.obsidian/cache
+.obsidian/app.json
+
+# 操作系统
+Thumbs.db
+.DS_Store
+
+# IDE/编辑器
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 临时文件
+tmp/
+temp/
+
+# 日志文件
+logs/
+*.log
+
+# 依赖
+node_modules/
+
+# 构建产物
+build/
+dist/
+
+# 包文件
+*.zip
+*.tar.gz
+*.rar
+
+# 环境变量
+.env
+.env.local
+.env.*.local
+
+# 测试
+coverage/
+.nyc_output/
+
+# 编辑器目录
+.vscode/
+.idea/
+
+# 其他
+*.tmp
+*.temp
+.cache/
